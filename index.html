@@ -147,12 +147,16 @@ table.board.dense { border-spacing: 0 .7vmin; }
 .guard-info { min-width: 0; }
 .guard-name { font-weight: 800; font-size: 3.5vmin; line-height: 1.1; color: #f4f2f6; }
 .guard-addr { font-weight: 500; font-size: 2.6vmin; color: #a39dab; margin-top: .4vmin; }
+
+/* Carteles fijos a pantalla completa */
+.slide.poster { -webkit-justify-content: center; justify-content: center; -webkit-align-items: center; align-items: center; }
+.slide.poster img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 1vmin; background: #ffffff; }
 </style>
 </head>
 <body>
 <script id="rutas-data" type="application/json">
 {
-  "actualizado": "2026-12-03T08:00:57+01:00",
+  "actualizado": "2026-12-03T11:30:00+01:00",
   "dias": [
     {
       "fecha": "2026-12-03",
@@ -749,6 +753,20 @@ table.board.dense { border-spacing: 0 .7vmin; }
     slides.push(s);
   }
 
+  // Carteles fijos: se muestran todos los días, a pantalla completa, una vez por vuelta
+  var CARTELES = [
+    { src: 'ubicacion-sondas.jpg', alt: 'Ubicación de las sondas: coloca la sonda lo más cerca posible del retorno del grupo de frío; nunca en la guantera ni en otra ubicación.' }
+  ];
+  function posterSlides() {
+    CARTELES.forEach(function (c) {
+      var s = el('section', 'slide poster');
+      var img = el('img');
+      img.src = c.src; img.alt = c.alt;
+      s.appendChild(img);
+      slides.push(s);
+    });
+  }
+
   // Recordatorio de los lunes: solo los lunes hasta las 9:00 (según la hora de la TV)
   var isMonday = now.getDay() === 1 && now.getHours() < 9;
   function reminderSlide() {
@@ -777,6 +795,7 @@ table.board.dense { border-spacing: 0 .7vmin; }
     newsSlide(d);
     absenceSlide(d);
     guardiaSlide(d);
+    if (i === 0) posterSlides(); // carteles fijos tras las diapositivas de hoy
   });
   if (!slides.length) {
     var s0 = el('section', 'slide');
