@@ -44,7 +44,8 @@ h2 { font-size: 9.6vmin; }
 .board-wrap { -webkit-flex: 1; flex: 1; min-height: 0; }
 table.board { width: 100%; border-collapse: separate; border-spacing: 0 1vmin; }
 .board th { font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: #a39dab; font-size: 2.2vmin; text-align: left; padding: 0 1.8vmin .2vmin; }
-.board th.shift { text-align: center; }
+.board th.shift { text-align: center; width: 11%; }
+.board td.cell .multi.txt { font-size: 3vmin; white-space: nowrap; }
 .board th.shift span { display: inline-block; background: #5a287e; color: #fff; border-radius: .6vmin; padding: .3vmin 1.4vmin; letter-spacing: .06em; font-weight: 800; }
 .board td { background: #232128; padding: 1.6vmin 1.8vmin; font-size: 3.2vmin; border-top: 1px solid #34303c; border-bottom: 1px solid #34303c; }
 .board td:first-child { border-left: .7vmin solid #5a287e; border-radius: .8vmin 0 0 .8vmin; }
@@ -151,6 +152,46 @@ table.board.dense { border-spacing: 0 .7vmin; }
 /* Carteles fijos a pantalla completa */
 .slide.poster { -webkit-justify-content: center; justify-content: center; -webkit-align-items: center; align-items: center; }
 .slide.poster img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 1vmin; background: #ffffff; }
+
+/* ===== Tema claro (sustituye al oscuro) + una banda de color por cada reserva ===== */
+body { background: #f3f0f6; color: #1e1e1c; }
+.top { border-bottom-color: #5a287e; box-shadow: 0 .4vmin 1.2vmin rgba(30,30,28,.08); }
+.eyebrow { color: #5a287e; }
+h1, h2 { color: #1e1e1c; }
+.empty-note { color: #6d6774; }
+.dayname { color: #1e1e1c; }
+.daytag { border-color: #1e1e1c; color: #1e1e1c; }
+.daytag.today { background: #5a287e; border-color: #5a287e; color: #ffffff; }
+.kicker .eyebrow { border-left-color: #d6cfdd; }
+.board th { color: #6d6774; }
+.board td { background: #ffffff; color: #1e1e1c; border-top: 1px solid #e3dde9; border-bottom: 1px solid #e3dde9; }
+.board td:first-child { border-left: 1vmin solid #5a287e; }
+.board td:last-child { border-right: 1px solid #e3dde9; }
+.board td.cell.empty { color: rgba(30,30,28,.22); }
+.board td.extra .r { color: #1e1e1c; }
+.board td.extra .s { color: #5a287e; }
+.board tr.c0 td { background: #efe6f8; border-color: #ddcdee; } .board tr.c0 td:first-child { border-left-color: #5a287e; } .board tr.c0 td.name { color: #4a1f6a; }
+.board tr.c1 td { background: #ddf2ef; border-color: #bfe3dd; } .board tr.c1 td:first-child { border-left-color: #0f7c72; } .board tr.c1 td.name { color: #0b5f57; }
+.board tr.c2 td { background: #fdeed6; border-color: #f4d9ad; } .board tr.c2 td:first-child { border-left-color: #c77700; } .board tr.c2 td.name { color: #8f5500; }
+.board tr.c3 td { background: #e1ebfa; border-color: #c3d5f1; } .board tr.c3 td:first-child { border-left-color: #2463b5; } .board tr.c3 td.name { color: #1b4c8c; }
+.board tr.c4 td { background: #fbe3ea; border-color: #f1c4d1; } .board tr.c4 td:first-child { border-left-color: #b8325a; } .board tr.c4 td.name { color: #8e2444; }
+.board tr.c5 td { background: #e4f1df; border-color: #c8e2bf; } .board tr.c5 td:first-child { border-left-color: #3f7d2a; } .board tr.c5 td.name { color: #2f5f1f; }
+.board tr td:last-child { border-right-width: 1px; }
+.guard-row { background: #ffffff; border: 1px solid #e3dde9; border-left: .9vmin solid #5a287e; }
+.guard-town { color: #5a287e; }
+.guard-name { color: #1e1e1c; }
+.guard-addr { color: #6d6774; }
+.news-card { border: 1px solid #e3dde9; border-left: 1.4vmin solid #5a287e; }
+.absence { background: #ffffff; border-color: #e3dde9; }
+.absence .r { color: #6d6774; }
+.dot { background: #d6cfdd; }
+.dot.on { background: #5a287e; }
+.bar { background: #e3dde9; }
+.bar i { background: #5a287e; }
+.meta { color: #6d6774; }
+.ctl { color: #4a4552; border-color: #d6cfdd; background: #ffffff; }
+.stale { color: #b8325a; }
+.slide.poster img { box-shadow: 0 .6vmin 2vmin rgba(30,30,28,.12); }
 </style>
 </head>
 <body>
@@ -583,6 +624,11 @@ table.board.dense { border-spacing: 0 .7vmin; }
     var m = /^\s*(R\d)\s+(.*)$/i.exec(t);
     if (m) return { kind: 'turno', turno: m[1].toUpperCase(), texto: cap(m[2].trim()) };
     var txt = cap(t.trim());
+    // Valijas que van en su columna de turno: Valija 1 en R2 y Valija noche en R5
+    if (/^valija\s*1$/i.test(txt)) return { kind: 'turno', turno: 'R2', texto: 'Valija 1' };
+    if (/^valija\s+noche$/i.test(txt)) return { kind: 'turno', turno: 'R5', texto: 'Valija noche' };
+    if (/^guardia\s+noche$/i.test(txt)) return { kind: 'turno', turno: 'R5', texto: 'Guardia noche' };
+    if (/^refuerzo\b/i.test(txt)) return { kind: 'turno', turno: 'R1', texto: txt }; // domingos y festivos
     if (/^ruta\b/i.test(txt)) return { kind: 'ruta', texto: txt, badge: 'Ruta' };
     if (/valija/i.test(txt)) return { kind: 'special', texto: txt, badge: 'Valija' };
     if (/guardia/i.test(txt)) return { kind: 'special', texto: txt, badge: 'Guardia' };
@@ -620,14 +666,16 @@ table.board.dense { border-spacing: 0 .7vmin; }
   function summarySlide(d) {
     var s = el('section', 'slide');
     head(s, d, 'Resumen');
-    s.appendChild(el('h1', null, 'Asignación de rutas para los backup'));
+    var lb = dayLabel(d);
+    var cuando = lb === 'Hoy' ? 'el día de hoy' : (lb === 'Mañana' ? 'mañana' : 'el ' + lb.toLowerCase() + ' ' + parseDate(d.fecha).getDate());
+    s.appendChild(el('h1', null, 'Asignación de rutas para ' + cuando));
     if (!d.transportistas.length) {
       s.appendChild(el('p', 'empty-note', 'No hay rutas asignadas en el calendario para este día.'));
       slides.push(s); return;
     }
     var all = [];
     d.transportistas.forEach(function (t) { all.push(t.tareas.map(parseTask)); });
-    var turnos = ['R1', 'R2', 'R3', 'R4'].filter(function (t) {
+    var turnos = ['R1', 'R2', 'R3', 'R4', 'R5'].filter(function (t) {
       return all.some(function (ts) { return ts.some(function (x) { return x.turno === t; }); });
     });
     var wrap = el('div', 'board-wrap');
@@ -635,19 +683,20 @@ table.board.dense { border-spacing: 0 .7vmin; }
     var thead = el('thead'); var hr = el('tr');
     hr.appendChild(el('th', null, 'Reserva'));
     turnos.forEach(function (t) { var th = el('th', 'shift'); th.appendChild(el('span', null, t)); hr.appendChild(th); });
-    hr.appendChild(el('th', null, turnos.length ? 'Otras rutas, valijas y guardias' : 'Rutas y tareas'));
+    hr.appendChild(el('th', null, turnos.length ? 'Otras tareas' : 'Rutas y tareas'));
     thead.appendChild(hr); table.appendChild(thead);
     var tb = el('tbody');
     d.transportistas.forEach(function (t, n) {
       var tasks = all[n];
-      var tr = el('tr');
+      var tr = el('tr', 'c' + (n % 6)); // un color por reserva
       tr.appendChild(el('td', 'name', t.nombre));
       turnos.forEach(function (tu) {
         var here = tasks.filter(function (x) { return x.turno === tu; });
         var td = el('td', 'cell' + (here.length ? '' : ' empty'));
         if (!here.length) td.textContent = '—';
         here.forEach(function (x) {
-          td.appendChild(el('span', 'multi', x.texto.replace(/^ruta\s*/i, '')));
+          var v = x.texto.replace(/^ruta\s*/i, '');
+          td.appendChild(el('span', 'multi' + (/^\d+$/.test(v) ? '' : ' txt'), v));
         });
         tr.appendChild(td);
       });
@@ -772,7 +821,6 @@ table.board.dense { border-spacing: 0 .7vmin; }
   // Farmacias de guardia del día en curso (solo hoy y solo si hay datos)
   // Farmacias que se muestran siempre, todos los días, además de las de la hoja de guardias
   var GUARDIAS_FIJAS = [
-    { poblacion: 'Castellón', farmacia: 'BALLESTER BADENES', direccion: 'Calle SAN FELIX, Nº 75' }
   ];
   var ORDEN_POBL = ['Almazora', 'Villarreal', 'Burriana', 'Castellón', 'Grao de Castellón'];
   function conFijas(lista) {
@@ -853,7 +901,6 @@ table.board.dense { border-spacing: 0 .7vmin; }
     if (isMonday && !repeated && i === Math.ceil(dias.length / 2)) { slides.push(reminderSlide()); repeated = true; } // se repite a mitad de vuelta
     summarySlide(d);
     newsSlide(d);
-    absenceSlide(d);
     guardiaSlide(d);
     if (i === 0) posterSlides(); // carteles fijos tras las diapositivas de hoy
   });
