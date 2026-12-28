@@ -197,27 +197,36 @@ h1, h2 { color: #1e1e1c; }
 <body>
 <script id="rutas-data" type="application/json">
 {
-  "actualizado": "2026-12-27T05:00:33+01:00",
+  "actualizado": "2026-12-28T05:01:28+01:00",
   "dias": [
     {
-      "fecha": "2026-12-27",
+      "fecha": "2026-12-28",
       "transportistas": [
         {
-          "nombre": "Andrei Matei",
+          "nombre": "Viçenç Cumba",
           "tareas": [
             {
-              "texto": "Refuerzo"
+              "texto": "R1 ruta 14"
             },
             {
-              "texto": "R3 ruta Norte"
+              "texto": "R3 ruta 23"
+            },
+            {
+              "texto": "R4 ruta 24"
             }
           ]
         },
         {
-          "nombre": "Tiberius Toma",
+          "nombre": "Andrei Matei",
           "tareas": [
             {
-              "texto": "R1 ruta Norte"
+              "texto": "R2 ruta 10"
+            },
+            {
+              "texto": "R4 ruta 9"
+            },
+            {
+              "texto": "Valija noche"
             }
           ]
         },
@@ -225,13 +234,52 @@ h1, h2 { color: #1e1e1c; }
           "nombre": "David Gómez",
           "tareas": [
             {
-              "texto": "R1 ruta Sur"
+              "texto": "R1 ruta 13"
             },
             {
-              "texto": "R3 ruta Sur"
+              "texto": "Valija 1"
             },
             {
-              "texto": "R4 ruta Sur"
+              "texto": "R3 ruta 10"
+            },
+            {
+              "texto": "R4 ruta 10"
+            }
+          ]
+        },
+        {
+          "nombre": "Javier Mora",
+          "tareas": [
+            {
+              "texto": "R1 ruta 22"
+            },
+            {
+              "texto": "R2 ruta 24"
+            }
+          ]
+        },
+        {
+          "nombre": "Sergio Alfaro",
+          "tareas": [
+            {
+              "texto": "R1 ruta 10"
+            },
+            {
+              "texto": "R3 ruta 17"
+            }
+          ]
+        },
+        {
+          "nombre": "Tiberius Toma",
+          "tareas": [
+            {
+              "texto": "R1 ruta 17"
+            },
+            {
+              "texto": "R3 ruta 13"
+            },
+            {
+              "texto": "Guardia noche"
             }
           ]
         }
@@ -251,42 +299,583 @@ h1, h2 { color: #1e1e1c; }
           "detalle": "Ruta 17",
           "desde": "2026-12-24",
           "hasta": "2026-12-31"
-        },
-        {
-          "nombre": "Sergio Alfaro",
-          "tipo": "Descanso",
-          "detalle": "",
-          "desde": "2026-12-27",
-          "hasta": "2026-12-27"
         }
       ],
       "guardias": [
         {
           "poblacion": "Almazora",
-          "farmacia": "TERRADEZ SERRANO, MARIA TERESA",
-          "direccion": "AVENIDA JOSE ORTIZ, Nº 7"
+          "farmacia": "MALLOL ESCURA, BERTA Mª",
+          "direccion": "Calle JESUS Y MARIA, Nº 143"
         },
         {
           "poblacion": "Villarreal",
-          "farmacia": "VILANOVA GIL, JAIME",
-          "direccion": "Calle MAYOR SAN JAIME, Nº 17"
+          "farmacia": "CLERIGUES GRAU, ANA",
+          "direccion": "Calle VALENCIA, Nº 13"
         },
         {
           "poblacion": "Burriana",
-          "farmacia": "FARMACIA TERRADEZ Y TERRADEZ, CB",
-          "direccion": "Calle FEDERICO GARCIA LORCA, Nº 19"
+          "farmacia": "VERNIA-SABATER-VERNIA, C.B.",
+          "direccion": "Calle PROGRESO, Nº 17"
         },
         {
           "poblacion": "Castellón",
-          "farmacia": "CALDUCH BELLES, VICENTE",
-          "direccion": "Calle ENMEDIO, Nº 13"
+          "farmacia": "PERIS GRAU, CRISTINA",
+          "direccion": "AVENIDA REY D. JAIME, Nº 36"
         },
         {
           "poblacion": "Grao de Castellón",
-          "farmacia": "ROCA FABREGAT, ISABEL",
-          "direccion": "AVENIDA DEL PUERTO, Nº 12"
+          "farmacia": "ANSUATEGUI ROCA, MANUEL",
+          "direccion": "AVENIDA FERRANDIS SALVADOR, Nº 58"
         }
       ]
+    },
+    {
+      "fecha": "2026-12-29",
+      "transportistas": [
+        {
+          "nombre": "Viçenç Cumba",
+          "tareas": [
+            {
+              "texto": "R1 ruta 14"
+            },
+            {
+              "texto": "R3 ruta 23"
+            },
+            {
+              "texto": "R4 ruta 24"
+            }
+          ]
+        },
+        {
+          "nombre": "Andrei Matei",
+          "tareas": [
+            {
+              "texto": "R3 ruta 10"
+            },
+            {
+              "texto": "R4 ruta 9"
+            }
+          ]
+        },
+        {
+          "nombre": "Sergio Alfaro",
+          "tareas": [
+            {
+              "texto": "R1 ruta 17"
+            },
+            {
+              "texto": "R2 ruta 10"
+            },
+            {
+              "texto": "R4 ruta 10"
+            },
+            {
+              "texto": "Valija noche"
+            }
+          ]
+        },
+        {
+          "nombre": "Tiberius Toma",
+          "tareas": [
+            {
+              "texto": "R1 ruta 13"
+            },
+            {
+              "texto": "R3 ruta 17"
+            },
+            {
+              "texto": "Guardia noche"
+            }
+          ]
+        },
+        {
+          "nombre": "Javier Mora",
+          "tareas": [
+            {
+              "texto": "R1 ruta 22"
+            },
+            {
+              "texto": "R2 ruta 24"
+            }
+          ]
+        },
+        {
+          "nombre": "David Gómez",
+          "tareas": [
+            {
+              "texto": "R1 ruta 10"
+            },
+            {
+              "texto": "Valija 1"
+            },
+            {
+              "texto": "R3 ruta 13"
+            }
+          ]
+        }
+      ],
+      "avisos": [],
+      "ausencias": [
+        {
+          "nombre": "Adrian Gabriel",
+          "tipo": "Vacaciones",
+          "detalle": "Ruta 10",
+          "desde": "2026-12-21",
+          "hasta": "2026-12-31"
+        },
+        {
+          "nombre": "Mihai",
+          "tipo": "Vacaciones",
+          "detalle": "Ruta 17",
+          "desde": "2026-12-24",
+          "hasta": "2026-12-31"
+        }
+      ],
+      "guardias": []
+    },
+    {
+      "fecha": "2026-12-30",
+      "transportistas": [
+        {
+          "nombre": "Viçenç Cumba",
+          "tareas": [
+            {
+              "texto": "R1 ruta 14"
+            },
+            {
+              "texto": "R3 ruta 23"
+            },
+            {
+              "texto": "R4 ruta 24"
+            }
+          ]
+        },
+        {
+          "nombre": "Andrei Matei",
+          "tareas": [
+            {
+              "texto": "R1 ruta 10"
+            },
+            {
+              "texto": "R3 ruta 17"
+            },
+            {
+              "texto": "Guardia noche"
+            }
+          ]
+        },
+        {
+          "nombre": "Sergio Alfaro",
+          "tareas": [
+            {
+              "texto": "Valija 1"
+            },
+            {
+              "texto": "R3 ruta 13"
+            },
+            {
+              "texto": "R4 ruta 9"
+            }
+          ]
+        },
+        {
+          "nombre": "Tiberius Toma",
+          "tareas": [
+            {
+              "texto": "R1 ruta 17"
+            },
+            {
+              "texto": "Valija noche"
+            }
+          ]
+        },
+        {
+          "nombre": "David Gómez",
+          "tareas": [
+            {
+              "texto": "R1 ruta 13"
+            },
+            {
+              "texto": "R2 ruta 10"
+            },
+            {
+              "texto": "R3 ruta 10"
+            },
+            {
+              "texto": "R4 ruta 10"
+            }
+          ]
+        },
+        {
+          "nombre": "Javier Mora",
+          "tareas": [
+            {
+              "texto": "R1 ruta 22"
+            },
+            {
+              "texto": "R2 ruta 24"
+            }
+          ]
+        }
+      ],
+      "avisos": [],
+      "ausencias": [
+        {
+          "nombre": "Adrian Gabriel",
+          "tipo": "Vacaciones",
+          "detalle": "Ruta 10",
+          "desde": "2026-12-21",
+          "hasta": "2026-12-31"
+        },
+        {
+          "nombre": "Mihai",
+          "tipo": "Vacaciones",
+          "detalle": "Ruta 17",
+          "desde": "2026-12-24",
+          "hasta": "2026-12-31"
+        }
+      ],
+      "guardias": []
+    },
+    {
+      "fecha": "2026-12-31",
+      "transportistas": [
+        {
+          "nombre": "Viçenç Cumba",
+          "tareas": [
+            {
+              "texto": "R1 ruta 14"
+            },
+            {
+              "texto": "R3 ruta 23"
+            },
+            {
+              "texto": "R4 ruta 24"
+            }
+          ]
+        },
+        {
+          "nombre": "Andrei Matei",
+          "tareas": [
+            {
+              "texto": "R1 ruta 10"
+            },
+            {
+              "texto": "Valija 1"
+            },
+            {
+              "texto": "R3 ruta 8"
+            },
+            {
+              "texto": "R4 ruta 9"
+            }
+          ]
+        },
+        {
+          "nombre": "David Gómez",
+          "tareas": [
+            {
+              "texto": "R1 ruta 13"
+            },
+            {
+              "texto": "R2 ruta 8"
+            },
+            {
+              "texto": "R3 ruta 17"
+            }
+          ]
+        },
+        {
+          "nombre": "Sergio Alfaro",
+          "tareas": [
+            {
+              "texto": "R1 ruta 17"
+            },
+            {
+              "texto": "R3 ruta 13"
+            },
+            {
+              "texto": "R4 ruta 8"
+            },
+            {
+              "texto": "Guardia noche"
+            }
+          ]
+        },
+        {
+          "nombre": "Gabi",
+          "tareas": [
+            {
+              "texto": "R1 ruta 8"
+            },
+            {
+              "texto": "Valija Gavá"
+            }
+          ]
+        },
+        {
+          "nombre": "Javier Mora",
+          "tareas": [
+            {
+              "texto": "R1 ruta 22"
+            },
+            {
+              "texto": "R2 ruta 24"
+            }
+          ]
+        },
+        {
+          "nombre": "Tiberius Toma",
+          "tareas": [
+            {
+              "texto": "R2 ruta 10"
+            },
+            {
+              "texto": "R3 ruta 10"
+            },
+            {
+              "texto": "R4 ruta 10"
+            }
+          ]
+        }
+      ],
+      "avisos": [],
+      "ausencias": [
+        {
+          "nombre": "Adrian Gabriel",
+          "tipo": "Vacaciones",
+          "detalle": "Ruta 10",
+          "desde": "2026-12-21",
+          "hasta": "2026-12-31"
+        },
+        {
+          "nombre": "Mihai",
+          "tipo": "Vacaciones",
+          "detalle": "Ruta 17",
+          "desde": "2026-12-24",
+          "hasta": "2026-12-31"
+        }
+      ],
+      "guardias": []
+    },
+    {
+      "fecha": "2027-01-01",
+      "transportistas": [
+        {
+          "nombre": "Sergio Gonzalez",
+          "tareas": [
+            {
+              "texto": "Ruta Sur"
+            }
+          ]
+        },
+        {
+          "nombre": "Cristian",
+          "tareas": [
+            {
+              "texto": "Ruta Norte"
+            }
+          ]
+        },
+        {
+          "nombre": "Ovidiu",
+          "tareas": [
+            {
+              "texto": "Refuerzo"
+            }
+          ]
+        }
+      ],
+      "avisos": [],
+      "ausencias": [
+        {
+          "nombre": "Adrian Gabriel",
+          "tipo": "Vacaciones",
+          "detalle": "Ruta 23/14",
+          "desde": "2027-01-01",
+          "hasta": "2027-01-04"
+        },
+        {
+          "nombre": "Mihai",
+          "tipo": "Vacaciones",
+          "detalle": "Ruta 8",
+          "desde": "2027-01-01",
+          "hasta": "2027-01-03"
+        }
+      ],
+      "guardias": []
+    },
+    {
+      "fecha": "2027-01-02",
+      "transportistas": [
+        {
+          "nombre": "Ciprian Gabriel",
+          "tareas": [
+            {
+              "texto": "R1 ruta 58"
+            },
+            {
+              "texto": "R2 ruta 58"
+            }
+          ]
+        },
+        {
+          "nombre": "Adrian Ionut Gavra",
+          "tareas": [
+            {
+              "texto": "R1 ruta 11"
+            },
+            {
+              "texto": "R3 ruta 11"
+            }
+          ]
+        },
+        {
+          "nombre": "Sergio Alfaro",
+          "tareas": [
+            {
+              "texto": "R1 ruta 10"
+            },
+            {
+              "texto": "R2 ruta 10"
+            },
+            {
+              "texto": "R3 ruta 10"
+            }
+          ]
+        },
+        {
+          "nombre": "Aitor Gimenez",
+          "tareas": [
+            {
+              "texto": "R1 ruta 13"
+            },
+            {
+              "texto": "R3 guardia tarde"
+            },
+            {
+              "texto": "R4 guardia tarde"
+            },
+            {
+              "texto": "Guardia noche"
+            }
+          ]
+        },
+        {
+          "nombre": "Ovidiu Andrei",
+          "tareas": [
+            {
+              "texto": "R1 ruta 17"
+            }
+          ]
+        },
+        {
+          "nombre": "Tiberius Toma",
+          "tareas": [
+            {
+              "texto": "R1 ruta 14"
+            },
+            {
+              "texto": "R3 ruta 14"
+            }
+          ]
+        }
+      ],
+      "avisos": [],
+      "ausencias": [
+        {
+          "nombre": "Adrian Gabriel",
+          "tipo": "Vacaciones",
+          "detalle": "Ruta 23/14",
+          "desde": "2027-01-01",
+          "hasta": "2027-01-04"
+        },
+        {
+          "nombre": "Mihai",
+          "tipo": "Vacaciones",
+          "detalle": "Ruta 8",
+          "desde": "2027-01-01",
+          "hasta": "2027-01-03"
+        },
+        {
+          "nombre": "Jose Manuel Rodríguez",
+          "tipo": "Libra",
+          "detalle": "Ruta 11",
+          "desde": "2027-01-02",
+          "hasta": "2027-01-02"
+        },
+        {
+          "nombre": "Cristian Gimenez",
+          "tipo": "Libra",
+          "detalle": "",
+          "desde": "2027-01-02",
+          "hasta": "2027-01-03"
+        }
+      ],
+      "guardias": []
+    },
+    {
+      "fecha": "2027-01-03",
+      "transportistas": [
+        {
+          "nombre": "Aitor Gimenez",
+          "tareas": [
+            {
+              "texto": "R1 ruta Norte"
+            }
+          ]
+        },
+        {
+          "nombre": "Adrian Ionut Gavra",
+          "tareas": [
+            {
+              "texto": "Refuerzo"
+            },
+            {
+              "texto": "R3 ruta Norte"
+            }
+          ]
+        },
+        {
+          "nombre": "Ciprian Gabriel",
+          "tareas": [
+            {
+              "texto": "R1 ruta Sur"
+            },
+            {
+              "texto": "R3 ruta Sur"
+            },
+            {
+              "texto": "R4 ruta Sur"
+            }
+          ]
+        }
+      ],
+      "avisos": [],
+      "ausencias": [
+        {
+          "nombre": "Adrian Gabriel",
+          "tipo": "Vacaciones",
+          "detalle": "Ruta 23/14",
+          "desde": "2027-01-01",
+          "hasta": "2027-01-04"
+        },
+        {
+          "nombre": "Mihai",
+          "tipo": "Vacaciones",
+          "detalle": "Ruta 8",
+          "desde": "2027-01-01",
+          "hasta": "2027-01-03"
+        },
+        {
+          "nombre": "Cristian Gimenez",
+          "tipo": "Libra",
+          "detalle": "",
+          "desde": "2027-01-02",
+          "hasta": "2027-01-03"
+        }
+      ],
+      "guardias": []
     }
   ]
 }
